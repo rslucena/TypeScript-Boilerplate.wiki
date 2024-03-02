@@ -30,3 +30,34 @@ This project utilizes continuous integration to automate checks and builds:
 | ESLint       | Linting tool to identify and fix code issues. Improves code quality and consistency.                                                                          |
 | VITest       | Testing framework for Vue.js projects. Facilitates the writing and execution of tests to ensure code quality.                                                  |
 
+## File tree
+
+| Root            | Description                                                               | 
+|-----------------|---------------------------------------------------------------------------|
+| domain          | Contains the application's domain logic.                                  |
+| infrastructure  | Contains the application's infrastructure, such as databases and servers. |
+| tests           | Contains the application's tests.                                         |
+| env             | Environment file                                                          |
+
+
+| infrastructure            | Description                                                               |
+|-----------------|----------------------------------------------------------------------------|
+| cache           | Contains interfaces and functionality from Redis and other cache providers.|
+| logs            | Stores application logs.                                                   |
+| migrations      | Contains database migration scripts.                                       |
+| queues          | Contains interfaces and functionality for communication between different parts of the application.|  
+| repositories    | Contains the application's data repositories.                              |
+| schemas         | Contains the application's database schemas.                               |
+| server          | Contains the application's server.                                         |
+| settings        | Contains the application's settings.                                       |
+| src             | Contains the application's source code.                                    |
+| temp            | Stores temporary files.                                                    |
+
+| Others          | Description                                                               | 
+|-----------------|---------------------------------------------------------------------------|
+| .docker         | Contains Docker configuration files.                                      |
+| .github         | Contains GitHub configuration files.                                      |
+
+> **Observations:**
+>This list of folders is not exhaustive. The project may contain other folders not listed here.  
+>The descriptions provided for each folder are brief. For more detailed information about a specific folder, refer to the files within that folder.
