@@ -51,7 +51,7 @@ Parameters:
 
 
 ```typescript
-import cache from '@infrastructure/cache/actions';
+import cache from '@infrastructure/queues/actions';
 
 queues.sub('topic', async (snap) => Logs.console.info(snap) )
 .catch((error) => console.error('Error:', error));
