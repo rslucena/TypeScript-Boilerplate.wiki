@@ -1,5 +1,9 @@
 This document presents the actions available for interacting with the messaging system.
 
+## Types
+- Message: Redis used as provider, for pub and sub
+- Events: Using the Node:Events provider itself
+
 ## Methods: 
 ```typescript
   ping: () => Promise<string>
