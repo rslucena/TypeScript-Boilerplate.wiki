@@ -1,8 +1,8 @@
 This document presents the actions available for interacting with the messaging system.
 
 ## Types
-- Message: Redis used as provider, for pub and sub
-- Events: Using the Node:Events provider itself
+- **Message** _Redis Pub and Sub_
+- **Events** _Using the Node:Events_
 
 ## Methods: 
 ```typescript
