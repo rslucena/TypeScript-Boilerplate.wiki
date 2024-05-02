@@ -29,13 +29,16 @@ This project utilizes continuous integration to automate checks and builds:
 | Prettier     | Code formatter that maintains consistent style. Automates formatting for better readability.                                                                  |
 | ESLint       | Linting tool to identify and fix code issues. Improves code quality and consistency.                                                                          |
 | VITest       | Testing framework for Vue.js projects. Facilitates the writing and execution of tests to ensure code quality.                                                  |
+| PM2       | Process manager for Node.js applications that simplifies deployment, management, and monitoring of applications in production.
 
 ## File tree
 
 | Root            | Description                                                               | 
 |-----------------|---------------------------------------------------------------------------|
+| commands        | Contains the process handlers.                                            |
 | domain          | Contains the application's domain logic.                                  |
-| infrastructure  | Contains the application's infrastructure, such as databases and servers. |
+| providers       | Contains service initializations.                                         |
+| infrastructure  | Contains the application's infrastructure, such as databases and configs servers. |
 | tests           | Contains the application's tests.                                         |
 | env             | Environment file                                                          |
 
