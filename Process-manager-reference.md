@@ -47,6 +47,17 @@ Runs the process in production mode using Node.js itself and process management 
 --workers={nameworker}
 ```
 
+Exemple:
+```command
+ npm run start --workers=http:primary:webserver
+ npm run start
+```
+
+> For the 'start' command to work, you must first carry out the 'build' process with the command
+> ```command
+>  npm run build
+> ```
+
 If the 'workers' parameter is not defined, it will execute each definition listed in the workspace in separate processes.
 
 
