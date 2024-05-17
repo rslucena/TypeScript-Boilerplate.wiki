@@ -37,7 +37,7 @@ Exemple:
 ```
 
 ### start
-_node --env-file=.env -r tsconfig-paths/register dist/workers.js_ 
+_node --env-file=.env dist/workers.js_ 
 `Returns: Promise void.`
 
 Runs the process in production mode using Node.js itself and process management to handle the application.
