@@ -30,6 +30,7 @@ This project utilizes continuous integration to automate checks and builds:
 | ESLint       | Linting tool to identify and fix code issues. Improves code quality and consistency.                                                                          |
 | VITest       | Testing framework for Vue.js projects. Facilitates the writing and execution of tests to ensure code quality.                                                  |
 | PM2       | Process manager for Node.js applications that simplifies deployment, management, and monitoring of applications in production.
+| Status Page | Monitors the availability and performance of online services
 
 ## File tree
 
