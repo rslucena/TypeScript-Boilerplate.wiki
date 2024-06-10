@@ -62,6 +62,23 @@ This project utilizes continuous integration to automate checks and builds:
 | .docker         | Contains Docker configuration files.                                      |
 | .github         | Contains GitHub configuration files.                                      |
 
+
+### References
+
+- Typescript | https://www.typescriptlang.org
+- Drizzle Orm | https://orm.drizzle.team | https://github.com/drizzle-team/drizzle-orm
+- Fastify | https://fastify.dev | https://github.com/fastify/fastify
+- Redis | https://redis.io 
+- TSX | https://tsx.is | https://github.com/privatenumber/tsx
+- TSUP | https://tsup.egoist.dev | https://github.com/egoist/tsup
+- Prettier | https://prettier.io | https://github.com/prettier/prettier
+- Eslint | https://eslint.org | https://github.com/eslint/eslint
+- Vitest | https://vitest.dev | https://github.com/vitest-dev/vitest
+- PM2 | https://pm2.keymetrics.io | https://github.com/Unitech/pm2
+- Status Page | https://github.com/louislam/uptime-kuma
+
+
 > **Observations:**
 >This list of folders is not exhaustive. The project may contain other folders not listed here.  
 >The descriptions provided for each folder are brief. For more detailed information about a specific folder, refer to the files within that folder.
+
