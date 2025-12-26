@@ -44,56 +44,56 @@ Returns: A Promise resolving to a confirmation string or null on error.
 ```typescript
 import cache from '@infrastructure/cache/actions';
 
-//type text
+// Type: Text
 cache.text.set('key', 'value', 3600)
   .then((result) => console.log('Set result:', result))
   .catch((error) => console.error('Error:', error));
 
-//type JSON
-cache.json.set('json_key', { key: 'value' }, 3600, 'json_specific_key')
+// Type: JSON
+cache.json.set('json_key', { key: 'value' }, 3600)
   .then((result) => console.log('Set result:', result))
   .catch((error) => console.error('Error:', error));
 ```
 
 ### Retrieves values from the cache. `get`
-The get function in cache systems retrieves stored data based on specified keys, facilitating efficient data retrieval. This function plays a critical role in improving application performance by allowing quick access to frequently accessed data stored in the cache, reducing the need for expensive database queries or computations.
+The `get` function in cache systems retrieves stored data based on specified keys. This reduces the need for expensive database queries or computations.
 
-Parameters:
+**Parameters**:
 - `hash`: The key for the cache entry.
 
-Returns: A Promise resolving to the cached value or null if not found.
+**Returns**: A `Promise` resolving to the cached value or `null` if not found.
 
 ```typescript
 import cache from '@infrastructure/cache/actions';
 
-//type text
+// Type: Text
 cache.text.get('key')
   .then((value) => console.log('Value:', value))
   .catch((error) => console.error('Error:', error));
 
-//type JSON
-cache.json.get('json_key')
+// Type: JSON
+cache.json.get<MyType>('json_key')
   .then((value) => console.log('Value:', value))
   .catch((error) => console.error('Error:', error));
 ```
 
 ### Deletes values from the cache. `del`
-The del function is pivotal in cache systems for removing data entries based on provided keys. With only the key parameter (hash), it deletes the corresponding cache entry and returns a promise resolving to the number of deleted entries. This functionality aids in cache management, allowing applications to efficiently remove obsolete or unnecessary data from the cache, thereby optimizing memory usage and ensuring data integrity within the system.
+The `del` function removes data entries based on provided keys. It returns a promise resolving to the number of deleted entries.
 
-Parameters:
-- `hash`: The key for the cache entry.
+**Parameters**:
+- `hash`: The key for the cache entry (supports patterns like `user/*`).
 
-Returns: A Promise resolving to the number of deleted entries.
+**Returns**: A `Promise<number>` resolving to the number of deleted entries.
 
 ```typescript
 import cache from '@infrastructure/cache/actions';
 
-//type text
+// Type: Text
 cache.text.del('key')
   .then((result) => console.log('Delete result:', result))
   .catch((error) => console.error('Error:', error));
 
-//type JSON
+// Type: JSON
 cache.json.del('json_key')
   .then((result) => console.log('Delete result:', result))
   .catch((error) => console.error('Error:', error));

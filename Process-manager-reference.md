@@ -37,7 +37,7 @@ const defaultConfigs: pm2.StartOptions = {
 _tsx watch --env-file=.env -- src/commands/exec-process.ts_ 
 `Returns: Promise void.`
 
-The TypeScript compiler will watch the project files for any changes, and if there are any, it will automatically recompile the code using the environment variables defined in the .env file, using the exec-process.ts file in the src/commands directory as the entry point.
+The `tsx` runner will watch the project files for any changes and automatically restart the process using the environment variables defined in the `.env` file, using the `exec-process.ts` file as the entry point.
 
 **Parameter**
 ```command
@@ -46,39 +46,39 @@ The TypeScript compiler will watch the project files for any changes, and if the
 
 **Detail**
 
-- **tsx**: Indicates that the TypeScript compiler should be used to compile the code.
+- **tsx**: A fast TypeScript runner and watcher.
 
-- **watch**: Is an option of the TypeScript compiler that instructs the compiler to observe the project files and automatically recompile whenever there is a change in the source files.
+- **watch**: Instructs the runner to observe the project files and automatically restart whenever there is a change.
 
-- **env-file**=.env: This part of the command specifies the environment file to be used.
+- **env-file**=.env: Specifies the environment file to be used.
 
-- **workers**: Indicates which process should be started, previously configured in the workspace list
+- **workers**: Indicates which process should be started (e.g., `api`).
 
-Exemple:
+Example:
 ```command
- npm run dev --workers=http:primary:webserver
+ bun dev --workers=api
 ```
 
 ### start
-_node --env-file=.env dist/workers.js_ 
+_node --env-file=.env dist/commands/exec-process.js_ 
 `Returns: Promise void.`
 
-Runs the process in production mode using Node.js itself and process management to handle the application.
+Runs the process in production mode using Node.js and the pre-built files.
 
 **Parameter**
 ```command
 --workers={nameworker}
 ```
 
-Exemple:
+Example:
 ```command
- npm run start --workers=http:primary:webserver
- npm run start
+ bun start --workers=api
+ bun start
 ```
 
-> For the 'start' command to work, you must first carry out the 'build' process with the command
+> For the 'start' command to work, you must first carry out the 'build' process:
 > ```command
->  npm run build
+>  bun build
 > ```
 
 If the 'workers' parameter is not defined, it will execute each definition listed in the workspace in separate processes.
