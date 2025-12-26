@@ -6,6 +6,7 @@
 - [Logs Actions](Logs-actions-reference)
 - [Process Manager](Process-manager-reference)
 - [Languages (i18n)](Languages-reference)
+- [Domain Scaffolding](Scaffolding-reference)
 
 ---
 ### Architecture
