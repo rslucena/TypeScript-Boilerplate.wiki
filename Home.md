@@ -1,5 +1,3 @@
-# TypeScript Boilerplate
-
 Welcome to the TypeScript Boilerplate project wiki! Here you'll find comprehensive information about this minimalistic project template/boilerplate designed to kickstart Node.js back-end applications in TypeScript.
 
 ## 🎯 Quick Navigation
