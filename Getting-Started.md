@@ -1,5 +1,3 @@
-# Getting Started
-
 Welcome to the TypeScript Boilerplate! This guide will walk you through creating your first feature from scratch.
 
 ## Prerequisites
