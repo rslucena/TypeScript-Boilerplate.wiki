@@ -2,6 +2,46 @@
 
 This project follows a clean, modular architecture inspired by Domain-Driven Design (DDD) principles, focused on performance and developer productivity using TypeScript and Bun.
 
+## Technology Stack
+
+```mermaid
+graph TB
+    subgraph "Runtime & Language"
+        Bun[Bun 1.x]
+        TS[TypeScript 5.x]
+    end
+    
+    subgraph "Web Framework"
+        Fastify[Fastify]
+        Swagger[Swagger UI]
+        Zod[Zod Validation]
+    end
+    
+    subgraph "Data Layer"
+        Drizzle[Drizzle ORM]
+        Postgres[(PostgreSQL)]
+        Redis[(Redis Cache)]
+    end
+    
+    subgraph "DevOps"
+        Docker[Docker]
+        PM2[PM2]
+        Biome[Biome Linter]
+    end
+    
+    Bun --> Fastify
+    Fastify --> Swagger
+    Fastify --> Zod
+    Fastify --> Drizzle
+    Drizzle --> Postgres
+    Fastify --> Redis
+    
+    style Bun fill:#4CAF50,stroke:#333,stroke-width:2px,color:#fff
+    style Fastify fill:#2196F3,stroke:#333,stroke-width:2px,color:#fff
+    style Postgres fill:#336791,stroke:#333,stroke-width:2px,color:#fff
+    style Redis fill:#DC382D,stroke:#333,stroke-width:2px,color:#fff
+```
+
 ## Layer Overview
 
 ```mermaid

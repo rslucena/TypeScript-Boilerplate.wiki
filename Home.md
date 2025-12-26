@@ -1,7 +1,16 @@
 # TypeScript Boilerplate
 
-Welcome to the TypeScript Boilerplate project wiki! Here you'll find comprehensive information about this minimalistic project template/boilerplate designed to kickstart Node.js back-end applications in TypeScript. Explore various technologies, tools, and best practices used in this project to facilitate development, testing, and maintenance.
+Welcome to the TypeScript Boilerplate project wiki! Here you'll find comprehensive information about this minimalistic project template/boilerplate designed to kickstart Node.js back-end applications in TypeScript.
 
+## 🎯 Quick Navigation
+
+**New here?** → [Getting Started](Getting-Started)  
+**Building features?** → [Domain Scaffolding](Scaffolding-reference)  
+**Understanding the code?** → [Architecture](Architecture) | [Best Practices](Best-Practices)  
+**Deploying?** → [Deployment Guide](Deployment)  
+**Need help?** → [Troubleshooting](Troubleshooting)
+
+---
 
 ## Continuous Integration
 
