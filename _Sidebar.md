@@ -4,7 +4,7 @@
 
 ## 🚀 Getting Started
 - [Getting Started Tutorial](Getting-Started)
-- [Domain Scaffolding](Scaffolding-reference)
+- [Domain Scaffolding](Domain-Scaffolding-(Generator))
 
 ## 📚 Reference Guides
 - [Cache Actions](Cache-actions-reference)
