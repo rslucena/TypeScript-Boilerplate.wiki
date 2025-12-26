@@ -1,5 +1,3 @@
-# Deployment Guide
-
 Complete guide to deploying your TypeScript Boilerplate application to production.
 
 ## Pre-Deployment Checklist
