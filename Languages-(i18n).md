@@ -1,5 +1,3 @@
-# Languages (i18n)
-
 The project includes a lightweight internationalization system to handle multi-language responses. This is particularly useful for returning error messages or notifications in the user's preferred language.
 
 ## Location
