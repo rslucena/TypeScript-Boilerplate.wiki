@@ -1,5 +1,3 @@
-# Best Practices
-
 This guide outlines recommended patterns and practices when working with this boilerplate.
 
 ## Domain Design
