@@ -11,7 +11,7 @@
 - [Messages Actions](Messages-actions-reference)
 - [Logs Actions](Logs-actions-reference)
 - [Process Manager](Process-manager-reference)
-- [Languages (i18n)](Languages-reference)
+- [Languages (i18n)](Languages-(i18n))
 
 ---
 ### Architecture & Best Practices
