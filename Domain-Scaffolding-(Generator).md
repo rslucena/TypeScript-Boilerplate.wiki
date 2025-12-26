@@ -1,5 +1,3 @@
-# Domain Scaffolding (Generator)
-
 To accelerate development and maintain consistency across domain modules, the project includes a CLI generator tool that creates complete CRUD domains in seconds.
 
 ## How to use
