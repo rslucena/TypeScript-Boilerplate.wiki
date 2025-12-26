@@ -3,7 +3,7 @@ Welcome to the TypeScript Boilerplate project wiki! Here you'll find comprehensi
 ## 🎯 Quick Navigation
 
 **New here?** → [Getting Started](Getting-Started)  
-**Building features?** → [Domain Scaffolding](Scaffolding-reference)  
+**Building features?** → [Domain Scaffolding](Domain-Scaffolding-(Generator))  
 **Understanding the code?** → [Architecture](Architecture) | [Best Practices](Best-Practices)  
 **Deploying?** → [Deployment Guide](Deployment)  
 **Need help?** → [Troubleshooting](Troubleshooting)
