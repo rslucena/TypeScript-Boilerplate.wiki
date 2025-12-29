@@ -267,6 +267,43 @@ api.post("/", async (req, reply) => {
 // fetchUser, createNewPost, UpdateExistingCategory
 ```
 
+## Visual Guides
+
+### Clean Architecture Flow
+
+```mermaid
+graph LR
+    subgraph "✅ Clean Flow"
+    R[Route] -->|Delegates| A[Action]
+    A -->|Validates| S[Schema]
+    A -->|Persists| D[Database/Repo]
+    end
+
+    subgraph "❌ Spaghetti Flow"
+    BR[Bad Route] -->|SQL Logic| BD[Database]
+    BR -->|Validation| BZ[Ad-hoc Checks]
+    BR -->|Business Logic| BB[Inline Code]
+    end
+    
+    style R fill:#4CAF50,stroke:#333
+    style A fill:#4CAF50,stroke:#333
+    style BR fill:#f44336,stroke:#333
+```
+
+### Caching Strategy Flow
+
+```mermaid
+graph TD
+    Req[Request] -->|1. Check Key| Cache{Cache Hit?}
+    Cache -- Yes -->|2. Return| Res[Response]
+    Cache -- No -->|3. Query| DB[(Database)]
+    DB -->|4. Result| Set[Set Cache]
+    Set -->|5. Return| Res
+    
+    style Cache fill:#FF9800
+    style DB fill:#2196F3
+```
+
 ## Deployment
 
 ### Use Docker for Consistency
