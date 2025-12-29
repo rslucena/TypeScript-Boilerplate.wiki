@@ -84,6 +84,21 @@ const response = array(select);
 export default { actions, entity: response };
 ```
 
+#### Migration Flow
+
+```mermaid
+sequenceDiagram
+    participant Dev as Developer
+    participant Code as Source Code
+    participant DB as Postgres
+    
+    Dev->>Code: Edit entity.ts
+    Dev->>Code: Run bun db:migrate
+    Code->>Code: Generate SQL Migration
+    Dev->>Code: Run bun db:migrate:push
+    Code->>DB: Apply SQL Changes
+```
+
 ### Step 4: Generate and Apply Migration
 
 ```bash

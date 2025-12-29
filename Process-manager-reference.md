@@ -4,6 +4,24 @@ This document describes the functions available for executing and managing proce
 - **Workspace** _Settings for all workers_
 - **Worker** _Process settings_
 
+## Process Flow
+
+```mermaid
+graph TD
+    User[User Terminal] -->|bun dev| TSX[tsx watch]
+    User -->|bun start| Node[node dist/...]
+    
+    TSX --> Exec[exec-process.ts]
+    Node --> Exec
+    
+    Exec -->|Load Config| Env[.env]
+    Exec -->|Initialize| PM2[PM2 Manager]
+    
+    PM2 -->|Spawn| API[API Worker]
+    PM2 -->|Spawn| Worker[Background Worker]
+    
+    style PM2 fill:#2196F3,stroke:#333,stroke-width:2px,color:#fff
+```
 
 ## Worker configs: 
 ```typescript
