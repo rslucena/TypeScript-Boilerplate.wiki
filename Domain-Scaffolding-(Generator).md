@@ -35,10 +35,15 @@ graph TD
     G --> L[delete-entity.ts]
     
     C --> M[crud.spec.ts]
+
+    F -.-> F1[Swagger Tags]
+    F -.-> F2[Response Schemas]
     
     style A fill:#4CAF50,stroke:#333,stroke-width:2px,color:#fff
     style B fill:#2196F3,stroke:#333,stroke-width:2px,color:#fff
     style C fill:#FF9800,stroke:#333,stroke-width:2px,color:#fff
+    style F1 fill:#9C27B0,stroke:#333,stroke-width:1px,color:#fff,stroke-dasharray: 5 5
+    style F2 fill:#9C27B0,stroke:#333,stroke-width:1px,color:#fff,stroke-dasharray: 5 5
 ```
 
 ### File Details
@@ -68,52 +73,89 @@ Fastify routes for complete REST API:
 - `PUT /:id` - Update item (restricted)
 - `DELETE /:id` - Delete item (restricted)
 
-All routes include Swagger documentation tags and response schemas.
-
 #### Actions
 
+### Actions Breakdown
+
+#### 1. Retrieve Single Entity
+**Endpoint:** `GET /:id`
+**File:** `get-by-id.ts`
+**Flow:**
 ```mermaid
-graph TD
-    A[HTTP Request] --> B{Route Handler}
+graph LR
+    A[Request] --> B{Validate Params}
+    B --> C{Check Cache}
+    C -- Hit --> D[Return Cached]
+    C -- Miss --> E[Query DB]
+    E --> F[Cache Result]
+    F --> G[Return Data]
     
-    B -->|GET /:id| C[get-by-id.ts]
-    B -->|GET /| D[get-find-by-params.ts]
-    B -->|POST /| E[post-new-entity.ts]
-    B -->|PUT /:id| F[put-update-entity.ts]
-    B -->|DELETE /:id| G[delete-entity.ts]
-    
-    C --> H[1. Validate params]
-    C --> I[2. Check cache]
-    C --> J[3. Query DB with prepare]
-    C --> K[4. Cache result]
-    C --> L[5. Return data]
-    
-    D --> M[1. Validate query]
-    D --> N[2. Check cache]
-    D --> O[3. Apply filters]
-    D --> P[4. Paginate]
-    D --> Q[5. Cache & return]
-    
-    E --> R[1. Validate body]
-    E --> S[2. Insert to DB]
-    E --> T[3. Invalidate cache]
-    E --> U[4. Return via getById]
-    
-    F --> V[1. Validate params & body]
-    F --> W[2. Update in DB]
-    F --> X[3. Invalidate cache]
-    F --> Y[4. Return via getById]
-    
-    G --> Z[1. Validate params]
-    G --> AA[2. Delete from DB]
-    G --> AB[3. Invalidate cache]
-    G --> AC[4. Return empty]
-    
-    style C fill:#4CAF50,stroke:#333,stroke-width:2px
+    style C fill:#FF9800,stroke:#333,stroke-width:2px
     style D fill:#4CAF50,stroke:#333,stroke-width:2px
     style E fill:#2196F3,stroke:#333,stroke-width:2px
-    style F fill:#FF9800,stroke:#333,stroke-width:2px
-    style G fill:#f44336,stroke:#333,stroke-width:2px
+```
+
+#### 2. List Entities (Paginated)
+**Endpoint:** `GET /`
+**File:** `get-find-by-params.ts`
+**Flow:**
+```mermaid
+graph LR
+    A[Request] --> B{Validate Query}
+    B --> C{Check Cache}
+    C -- Hit --> D[Return Cached]
+    C -- Miss --> E[Apply Filters]
+    E --> F[Paginate]
+    F --> G[Cache & Return]
+
+    style C fill:#FF9800,stroke:#333,stroke-width:2px
+    style D fill:#4CAF50,stroke:#333,stroke-width:2px
+    style E fill:#2196F3,stroke:#333,stroke-width:2px
+```
+
+#### 3. Create Entity
+**Endpoint:** `POST /`
+**File:** `post-new-entity.ts`
+**Flow:**
+```mermaid
+graph LR
+    A[Request] --> B{Validate Body}
+    B --> C[Insert to DB]
+    C --> D[Invalidate Cache]
+    D --> E[Return New Entity]
+
+    style C fill:#2196F3,stroke:#333,stroke-width:2px
+    style D fill:#f44336,stroke:#333,stroke-width:2px
+```
+
+#### 4. Update Entity
+**Endpoint:** `PUT /:id`
+**File:** `put-update-entity.ts`
+**Flow:**
+```mermaid
+graph LR
+    A[Request] --> B{Validate}
+    B --> C[Update DB]
+    C --> D[Invalidate Cache]
+    D --> E[Return Updated]
+
+    style C fill:#FF9800,stroke:#333,stroke-width:2px
+    style D fill:#f44336,stroke:#333,stroke-width:2px
+```
+
+#### 5. Delete Entity
+**Endpoint:** `DELETE /:id`
+**File:** `delete-entity.ts`
+**Flow:**
+```mermaid
+graph LR
+    A[Request] --> B{Validate Params}
+    B --> C[Delete from DB]
+    C --> D[Invalidate Cache]
+    D --> E[Return Empty]
+
+    style C fill:#f44336,stroke:#333,stroke-width:2px
+    style D fill:#f44336,stroke:#333,stroke-width:2px
 ```
 
 **Action Features:**
