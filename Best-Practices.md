@@ -295,8 +295,8 @@ graph LR
 ```mermaid
 graph TD
     Req[Request] -->|1. Check Key| Cache{Cache Hit?}
-    Cache -- Yes -->|2. Return| Res[Response]
-    Cache -- No -->|3. Query| DB[(Database)]
+    Cache -->|Yes: 2. Return| Res[Response]
+    Cache -->|No: 3. Query| DB[(Database)]
     DB -->|4. Result| Set[Set Cache]
     Set -->|5. Return| Res
     
