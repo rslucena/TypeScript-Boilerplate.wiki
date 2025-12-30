@@ -1,4 +1,4 @@
-To accelerate development and maintain consistency across domain modules, the project includes a CLI generator tool that creates complete CRUD domains in seconds.
+To accelerate development and maintain consistency across domain modules, the project includes a CLI generator tool that creates complete CRUD domains in seconds. It also automatically registers the new routes and formats the code.
 
 ## How to use
 
@@ -175,9 +175,26 @@ bun gen:domain category
 **Output:**
 ```
 🚀 Generating domain: category...
-✅ Domain category generated successfully!
+🔗 Injected route into http-primary-webserver.ts
+
+✅ Domain "category" generated successfully!
+
+📂 Created Files:
+   - src/domain/category/entity.ts
+   - src/domain/category/schema.ts
+   - src/domain/category/routes.ts
+   - src/domain/category/actions/...
+   - tests/unit/domain/category/crud.spec.ts
+
 📍 Location: src/domain/category
-🧪 Test: tests/unit/domain/category/crud.spec.ts
+
+👇 Next Steps:
+   1. Review the generated schema in src/domain/category/schema.ts
+   2. Run migration if necessary: bun run db:migrate
+   3. Run tests: bun test tests/unit/domain/category/crud.spec.ts
+
+🎨 Running formatter...
+✨ Formatting complete!
 ```
 
 ### What's Created
@@ -194,9 +211,8 @@ bun gen:domain category
 
 1. **Customize the entity**: Add more columns to `columns` object in `entity.ts`
 2. **Enhance validation**: Add custom rules in `schema.ts`
-3. **Register routes**: Import and register in your main server file
-4. **Write tests**: Implement actual test cases in `crud.spec.ts`
-5. **Run migrations**: Generate and run Drizzle migrations
+3. **Write tests**: Implement actual test cases in `crud.spec.ts`
+4. **Run migrations**: Generate and run Drizzle migrations
 
 ```bash
 # Generate migration
@@ -212,4 +228,6 @@ bun db:migrate:push
 - **Table Names**: Automatically matches domain name
 - **Cache Keys**: Generated using `tag()` helper with domain name
 - **Idempotent**: Safe to re-run (will overwrite existing files)
+- **Automatic Injection**: Routes are automatically registered in `http-primary-webserver.ts`
+- **Auto-Formatting**: Runs `biome format` automatically after generation
 - **No Conflicts**: Each domain is isolated in its own folder
