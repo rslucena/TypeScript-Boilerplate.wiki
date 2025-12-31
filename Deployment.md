@@ -439,7 +439,6 @@ fly releases rollback <version>
 
 - [ ] Test all endpoints manually
 - [ ] Verify Swagger docs at `/docs`
-- [ ] Check health endpoint `/health`
 - [ ] Monitor error rates
 - [ ] Test rollback procedure
 - [ ] Document any production-specific configs
