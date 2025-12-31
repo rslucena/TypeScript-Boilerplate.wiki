@@ -1,5 +1,3 @@
-# Complete Example: Creating a User Domain
-
 This example demonstrates the complete data flow when creating a User domain, showing how all architectural layers work together. We'll walk through each file and explain how they interact.
 
 ## Overview
