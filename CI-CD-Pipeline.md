@@ -1,5 +1,3 @@
-# CI/CD Pipeline
-
 This boilerplate comes with a fully configured **GitHub Actions** pipeline to ensure code quality and automate deployments. The pipeline is designed to be zero-configuration for public repositories and provides a complete DevOps workflow out of the box.
 
 ## Overview
