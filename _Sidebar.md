@@ -4,23 +4,28 @@
 
 ## 🚀 Getting Started
 - [Getting Started Tutorial](Getting-Started)
-- [Domain Scaffolding](Domain-Scaffolding-(Generator))
+- [Complete Example](Complete-Example)
+
+## 🛠️ Development
+- [Domain Generator](Domain-Scaffolding-(Generator))
+- [Template System](Template-System-Architecture)
+- [Testing Guide](Testing-Guide)
+- [Best Practices](Best-Practices)
+
+## 🏗️ Architecture
+- [Project Architecture](Architecture)
+- [Architecture Decisions](Architecture-Decisions)
+
+## 🚀 DevOps
+- [CI/CD Pipeline](CI-CD-Pipeline)
+- [Deployment Guide](Deployment)
+- [Process Manager](Process-manager-reference)
 
 ## 📚 Reference Guides
 - [Cache Actions](Cache-actions-reference)
 - [Messages Actions](Messages-actions-reference)
 - [Logs Actions](Logs-actions-reference)
-- [Process Manager](Process-manager-reference)
 - [Languages (i18n)](Languages-(i18n))
-
----
-### Architecture & Best Practices
-- [Global Architecture](Architecture)
-- [Best Practices](Best-Practices)
-
----
-### Deployment & Operations
-- [Deployment Guide](Deployment)
 - [Troubleshooting](Troubleshooting)
 
 ---

@@ -1,5 +1,8 @@
 To accelerate development and maintain consistency across domain modules, the project includes a CLI generator tool that creates complete CRUD domains in seconds. It also automatically registers the new routes and formats the code.
 
+> **💡 Want to understand how the generator works internally?**  
+> See [Template System Architecture](Template-System-Architecture) for a deep dive into the zero-dependency template engine.
+
 ## How to use
 
 Run the following command in your terminal:

@@ -2,10 +2,11 @@ Welcome to the TypeScript Boilerplate project wiki! Here you'll find comprehensi
 
 ## 🎯 Quick Navigation
 
-**New here?** → [Getting Started](Getting-Started)  
-**Building features?** → [Domain Scaffolding](Domain-Scaffolding-(Generator))  
+**New here?** → [Getting Started](Getting-Started) | [Complete Example](Complete-Example)  
+**Building features?** → [Domain Generator](Domain-Scaffolding-(Generator)) | [Template System](Template-System-Architecture)  
 **Understanding the code?** → [Architecture](Architecture) | [Best Practices](Best-Practices)  
-**Deploying?** → [Deployment Guide](Deployment)  
+**Testing?** → [Testing Guide](Testing-Guide)  
+**Deploying?** → [CI/CD Pipeline](CI-CD-Pipeline) | [Deployment Guide](Deployment)  
 **Need help?** → [Troubleshooting](Troubleshooting)
 
 ---
