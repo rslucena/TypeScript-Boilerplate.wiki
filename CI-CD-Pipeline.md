@@ -382,23 +382,6 @@ jobs:
 5. **Secure secrets**: Never commit credentials
 6. **Test in branches**: Use feature branches and PRs
 
-## Monitoring
-
-### GitHub Actions Dashboard
-
-View workflow runs at:
-```
-https://github.com/<username>/<repo>/actions
-```
-
-### Status Badges
-
-Add to README:
-```markdown
-[![CI](https://github.com/<user>/<repo>/actions/workflows/ci.yml/badge.svg)](https://github.com/<user>/<repo>/actions/workflows/ci.yml)
-```
-
----
 
 **See Also:**
 - [Deployment](Deployment) - Production deployment guide
