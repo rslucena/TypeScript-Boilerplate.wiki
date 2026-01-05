@@ -109,19 +109,21 @@ bun db:migrate
 bun db:migrate:push
 ```
 
-### Step 5: Register Routes
+### Step 5: Verify Route Registration
 
-Edit `src/functions/http-primary-webserver.ts`:
+When using `bun gen:domain`, the routes are **automatically registered** in `src/functions/http-primary-webserver.ts`. 
+
+You just need to verify the injection or customize the prefix if necessary:
 
 ```typescript
-import postRoutes from "@domain/post/routes"; // Add this import
+// src/functions/http-primary-webserver.ts
+import postRoutes from "@domain/post/routes"; // Auto-added
 
 (async () => {
   const server = await webserver.create();
   // ...
-  server.register(postRoutes, { prefix: "/api/v1/posts" }); // Add this line
+  server.register(postRoutes, { prefix: "/api/v1/posts" }); // Auto-added
   // ...
-  await webserver.start(server, Number(process.env.PROCESS_PORT));
 })();
 ```
 

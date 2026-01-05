@@ -11,6 +11,18 @@ Welcome to the TypeScript Boilerplate project wiki! Here you'll find comprehensi
 
 ---
 
+## 🚀 The Web Development "Sweet Spot"
+
+This boilerplate is designed to be the perfect middle ground between high-performance low-level languages and complex enterprise frameworks:
+
+- **Performance**: Near Go-like speeds thanks to the **Bun** runtime.
+- **Productivity**: Full "batteries-included" experience with CLI scaffolding, i18n, and integrated caching.
+- **Maintainability**: Clean architecture with zero-dependency TypeScript templates.
+
+> **See the [Full Comparison](https://github.com/rslucena/TypeScript-Boilerplate#--why-choose-this-boilerplate) in the readme.**
+
+---
+
 ## Continuous Integration
 
 This project utilizes continuous integration to automate checks and builds:

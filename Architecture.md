@@ -5,35 +5,35 @@ This project follows a clean, modular architecture inspired by Domain-Driven Des
 ```mermaid
 graph TB
     subgraph "Runtime & Language"
-        Bun[Bun 1.x]
-        TS[TypeScript 5.x]
+        Bun[Bun]
+        TS[TypeScript]
     end
-    
+
     subgraph "Web Framework"
         Fastify[Fastify]
         Swagger[Swagger UI]
         Zod[Zod Validation]
     end
-    
+
     subgraph "Data Layer"
         Drizzle[Drizzle ORM]
         Postgres[(PostgreSQL)]
         Redis[(Redis Cache)]
     end
-    
+
     subgraph "DevOps"
         Docker[Docker]
         PM2[PM2]
         Biome[Biome Linter]
     end
-    
+
     Bun --> Fastify
     Fastify --> Swagger
     Fastify --> Zod
     Fastify --> Drizzle
     Drizzle --> Postgres
     Fastify --> Redis
-    
+
     style Bun fill:#4CAF50,stroke:#333,stroke-width:2px,color:#fff
     style Fastify fill:#2196F3,stroke:#333,stroke-width:2px,color:#fff
     style Postgres fill:#336791,stroke:#333,stroke-width:2px,color:#fff
@@ -48,7 +48,7 @@ graph TD
     A --> C[Domain]
     C --> B
     C --> D[Functions]
-    
+
     subgraph Commands
         A1[exec-builder.ts]
         A2[exec-process.ts]
@@ -70,7 +70,7 @@ graph TD
 ```
 
 ### 1. Commands (`src/commands/`)
-The entry point of the application. It handles process management (via PM2), building, and bootstrapping the server and its dependencies.
+The entry point of the application. It handles process management (via PM2), building, and bootstrapping. It also hosts the **Zero-Dep Template Engine** for domain scaffolding.
 
 ### 2. Domain (`src/domain/`)
 The heart of the application. Each subfolder (e.g., `user`) represents a bounded context and contains:
