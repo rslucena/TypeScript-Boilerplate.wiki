@@ -1,5 +1,3 @@
-# Template System Architecture
-
 The boilerplate includes a **powerful, zero-dependency template engine** that generates complete CRUD domains in seconds. Unlike traditional code generators that use string concatenation or external libraries, this system uses **native TypeScript files as templates** with intelligent placeholder replacement.
 
 ## Overview
