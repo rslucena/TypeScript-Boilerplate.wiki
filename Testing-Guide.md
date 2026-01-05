@@ -1,5 +1,3 @@
-# Testing Guide
-
 This guide covers the testing strategy, structure, and best practices for the TypeScript Boilerplate project. The project uses **Bun's built-in test runner**, which is significantly faster than Jest while maintaining a familiar API.
 
 ## Test Structure
