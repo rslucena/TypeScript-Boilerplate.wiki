@@ -15,6 +15,7 @@
 ## 🏗️ Architecture
 - [Project Architecture](Architecture)
 - [Architecture Decisions](Architecture-Decisions)
+- [Plugin System](Plugin-System)
 
 ## 🚀 DevOps
 - [CI/CD Pipeline](CI-CD-Pipeline)

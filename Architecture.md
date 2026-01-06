@@ -85,6 +85,7 @@ Contains implementation details of technical services:
 - **Cache**: Redis integration for high-performance data storage.
 - **Repository**: Database connection and base repository patterns.
 - **Messages**: Communication layer (distributed via Redis or internal via Node events).
+- **Plugins**: Agent system for modular extensions (e.g., Authentication).
 
 ## Request Flow
 
