@@ -2,20 +2,30 @@ This boilerplate comes with a fully configured **GitHub Actions** pipeline to en
 
 ## Overview
 
-The CI/CD system consists of three main workflows:
+The CI/CD system follows a **Release Train** model using a `staging` branch for stabilization before production:
 
 ```mermaid
 graph TD
-    A[Push to main] --> B[Quality Gate]
-    B --> C{All checks pass?}
-    C -->|Yes| D[Automated Release]
-    C -->|No| E[Block merge]
-    D --> F[Create GitHub Release]
-    F --> G[Docker Deployment]
+    subgraph Development
+        PR[Pull Request] --> L[PR Labeler]
+        L --> QG[Quality Gate]
+    end
     
-    style B fill:#2196F3,color:#fff
-    style D fill:#4CAF50,color:#fff
-    style G fill:#FF9800,color:#fff
+    subgraph Staging
+        QG --> S[Push to staging]
+        S --> RT[Release Train]
+    end
+    
+    subgraph Production
+        RT --> M[Merge to main]
+        M --> R[Automated Release]
+        R --> D[Docker Deployment]
+    end
+    
+    style QG fill:#2196F3,color:#fff
+    style RT fill:#9C27B0,color:#fff
+    style R fill:#4CAF50,color:#fff
+    style D fill:#FF9800,color:#fff
 ```
 
 ## Workflows
@@ -25,8 +35,11 @@ graph TD
 **Purpose:** Enforce code quality standards before merging
 
 **Triggers:**
-- Every `push` to `main` branch
-- Every `pull_request` targeting `main`
+- Every `push` to `main` or `staging` branches
+- Every `pull_request` targeting `main` or `staging`
+
+**Optimization:**
+Includes a `concurrency` group to cancel redundant runs on the same branch or PR, ensuring faster feedback and resource efficiency.
 
 **Jobs:**
 
@@ -58,9 +71,13 @@ name: Quality Gate
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   pull_request:
-    branches: [main]
+    branches: [main, staging]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   lint:
@@ -88,7 +105,29 @@ jobs:
       - run: bun run build
 ```
 
-### 2. Automated Release (`release.yml`)
+### 2. PR Labeler (`labeler.yml`)
+
+**Purpose:** Automatically categorize Pull Requests based on the files they modify.
+
+**What it does:**
+- Assigns labels like `feat`, `fix`, `docs`, `ci`, etc., automatically.
+- Helps maintainers quickly understand the scope of a PR.
+- Syncs labels if file changes are added to the PR.
+
+### 3. Release Train (`release-train.yml`)
+
+**Purpose:** Automate the stabilization process between `staging` and `main` branches.
+
+**Triggers:**
+- Scheduled (Weekly on Mondays)
+- Manual trigger (Workflow Dispatch)
+
+**What it does:**
+- Checks for differences between `staging` and `main`.
+- Automatically opens a PR from `staging` to `main` if new commits are found.
+- Lists all commits included in the release train in the PR body.
+
+### 4. Automated Release (`release.yml`)
 
 **Purpose:** Automatically version, tag, and release based on commit messages
 

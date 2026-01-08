@@ -28,7 +28,8 @@ This boilerplate is designed to be the perfect middle ground between high-perfor
 This project utilizes continuous integration to automate checks and builds:
 
 - [CodeQL](https://github.com/rslucena/TypeScript-Boilerplate/actions/workflows/check.codeql.yml): Analyzes code for security vulnerabilities.
-- [Build and Test CI](https://github.com/rslucena/TypeScript-Boilerplate/actions/workflows/build.nodejs.yml): Automates build and test processes.
+- [Quality Gate](https://github.com/rslucena/TypeScript-Boilerplate/actions/workflows/ci.yml): Automates build, test, and linting processes for the `main` and `staging` branches.
+- [Release Train](https://github.com/rslucena/TypeScript-Boilerplate/actions/workflows/release-train.yml): Automates the stabilization process between `staging` and `main`.
 
 ## Project Statistics
 
