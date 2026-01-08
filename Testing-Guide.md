@@ -41,6 +41,20 @@ tests/
 - Use `.test.ts` or `.spec.ts` suffix
 - Match the file being tested: `user-service.ts` → `user-service.spec.ts`
 - Place in corresponding directory structure
+- Use path aliases (`@infrastructure`, `@domain`, `@tests`) instead of relative paths
+
+### Test Isolation and Mocks (Bun Specific)
+
+In Bun, `mock.module` applied in one test file can affect other test files in the same process. To ensure **unit tests** are isolated and always use the **real implementation**, we use a query parameter in the import path:
+
+```typescript
+// tests/unit/infra/authentication/strategies/jwt.spec.ts
+import * as jwt from "@infrastructure/authentication/strategies/jwt?v=unit";
+```
+
+The suffix `?v=unit` (or any query) creates a separate module cache entry, bypassing any global mocks applied to the base path.
+
+---
 
 ### Test Structure: Arrange-Act-Assert
 
