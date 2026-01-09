@@ -102,12 +102,15 @@ When an HTTP request arrives, it follows this path:
 sequenceDiagram
     participant U as User
     participant S as Server (Infra)
+    participant B as Auth Handler (Infra)
     participant R as Route (Domain)
     participant A as Action (Domain)
     participant V as Schema (Zod)
     participant DB as Repository (Infra)
 
     U->>S: HTTP Request
+    S->>B: Execute Session Check (if restricted)
+    B-->>S: Session Data / Unauthorized
     S->>R: Dispatch
     R->>A: Execute Action
     A->>V: Validate Data

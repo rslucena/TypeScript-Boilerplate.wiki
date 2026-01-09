@@ -14,6 +14,8 @@ Plugins are configured in `src/infrastructure/settings/plugins.ts`. Each plugin 
 
 ```typescript
 // src/infrastructure/settings/plugins.ts
+import jwt from "@infrastructure/authentication/strategies/jwt";
+
 export default {
     authentication: {
         JWT: {
@@ -32,27 +34,28 @@ When a request is marked as `restricted` (requiring authentication/plugins), the
 ```mermaid
 sequenceDiagram
     participant S as Server
+    participant H as Auth Handler
     participant P as Plugin Manager
     participant JWT as JWT Strategy
     participant C as Context/Session
 
-    S->>P: Handle Restricted Request
-    P->>P: Filter & Sort Active Plugins
+    S->>H: Authenticate Request
+    H->>P: Filter & Sort Active Plugins
     
     loop For each Plugin
-        P->>JWT: Execute Strategy(container)
+        H->>JWT: Execute Strategy(container)
         alt Success
-            JWT-->>P: Return Auth Data
-            P->>C: session.set("JWT", data)
+            JWT-->>H: Return Auth Data
+            H->>C: session.set("JWT", data)
         else Failure
-            JWT-->>P: Return undefined/error
+            JWT-->>H: Return undefined/error
         end
     end
 
     alt Session has Data
-        P->>S: Proceed with Request (Session Populated)
+        H->>S: Proceed (Session Populated)
     else Session Empty
-        P-->>S: 401 Unauthorized
+        H-->>S: 401 Unauthorized
     end
 ```
 
