@@ -39,7 +39,8 @@ graph TD
 - Every `pull_request` targeting `main` or `staging`
 
 **Optimization:**
-Includes a `concurrency` group to cancel redundant runs on the same branch or PR, ensuring faster feedback and resource efficiency.
+- **Concurrency:** Includes a `concurrency` group to cancel redundant runs.
+- **Caching:** Uses `actions/cache` to cache `bun` dependencies (`~/.bun/install/cache`), significantly reducing install times.
 
 **Jobs:**
 
@@ -84,25 +85,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
+      - uses: oven-sh/setup-bun@v2
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lock') }}
       - run: bun install
       - run: bun run lint:check
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
-      - run: bun install
-      - run: bun run tests
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
-      - run: bun install
-      - run: bun run build
+# ... (similar for test and build)
 ```
 
 ### 2. PR Labeler (`labeler.yml`)
@@ -124,8 +115,8 @@ jobs:
 
 **What it does:**
 - Checks for differences between `staging` and `main`.
-- Automatically opens a PR from `staging` to `main` if new commits are found.
-- Lists all commits included in the release train in the PR body.
+- Generates a release body summarizing commits.
+- Validates permissions and uses `gh pr create` to safely open a PR without overwriting branch history.
 
 ### 4. Automated Release (`release.yml`)
 
@@ -249,25 +240,23 @@ docker pull ghcr.io/<username>/<repo>:latest
 
 ## Local Quality Checks
 
-Before pushing, run the same checks locally to catch issues early:
+Before pushing, it is recommended to run local checks. This project uses **Client-side Git Hooks** managed by **Lefthook**.
+
+**Hooks Enforced (`lefthook.yml`):**
+1. **Pre-commit:** Runs `biome check --write` on staged files. Applies formatting fixes automatically.
+2. **Pre-push:** Runs `bun test` to ensure tests pass before pushing to remote.
+
+**Manual Commands:**
 
 ```bash
-# Check code style
+# Check code style manually
 bun run lint:check
 
-# Run tests with coverage
+# Run tests manually
 bun run tests
 
 # Verify build
 bun run build
-```
-
-**Pre-commit hook (optional):**
-
-```bash
-# .husky/pre-commit
-#!/bin/sh
-bun run lint:check && bun run tests
 ```
 
 ## Troubleshooting
