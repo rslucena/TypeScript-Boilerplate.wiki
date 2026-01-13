@@ -306,6 +306,26 @@ docker-compose build --no-cache
 
 ## Environment Issues
 
+### Problem: `❌ Invalid environment variables`
+
+**Symptoms:**
+When starting the app via `bun dev` or `bun run dev`, it crashes immediately with a list like:
+```
+❌ Invalid environment variables:
+  - PROCESS_PORT: Invalid input: expected number, received NaN
+  - AUTH_SALT: Invalid input: expected string, received undefined
+...
+```
+
+**Cause:**
+The boilerplate implements **Strict Environment Validation** via Zod. Most environment variables (Postgres, Redis, JWT Salt, etc.) are mandatory and do not have fallbacks to ensure production safety and "fail-fast" behavior.
+
+**Solution:**
+1.  **Check your `.env` file**: Ensure every variable listed in the error message is defined in your `.env` file.
+2.  **Verify Variable Names**: Names must match exactly (e.g., `POSTGRES_USER` not `DB_USER`).
+3.  **Check Data Types**: Ports must be numbers, booleans must be `"true"` or `"false"`.
+4.  **Sync with Exemple**: Run `cp .env.exemple .env` if you are starting from scratch and fill in all values.
+
 ### Problem: Environment variables not loading
 
 **Solution:**
@@ -314,13 +334,12 @@ docker-compose build --no-cache
 cp .env.exemple .env
 
 # 2. Check .env file format (no quotes needed)
-POSTGRES_PORT={val}
-POSTGRES_POOL={val}
-POSTGRES_SERVER={val}
-POSTGRES_NAME={val}
-POSTGRES_USER={val}
-POSTGRES_DATABASE={val}
-POSTGRES_PASSWORD={val}
+POSTGRES_PORT=5432
+POSTGRES_POOL=10
+POSTGRES_SERVER=localhost
+POSTGRES_USER=user
+POSTGRES_DATABASE=dbname
+POSTGRES_PASSWORD=password
 
 # 3. Restart the application after .env changes
 ```
