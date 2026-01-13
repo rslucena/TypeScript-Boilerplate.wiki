@@ -200,15 +200,20 @@ const data = request.body();
 await repository.insert(entity).values(data); // SQL injection risk!
 ```
 
-### Use Environment Variables
+### Use Environment Variables (No Defaults)
+
+Avoid hardcoding default values for infrastructure parameters in the source code. If a value is environment-dependent, it should be defined exclusively in the `.env` or system environment.
 
 ```typescript
-// ✅ Good: Environment-based config
+// ✅ Good: Environment-based config (Single Source of Truth)
 const apiKey = process.env.API_KEY;
 
-// ❌ Bad: Hardcoded secrets
-const apiKey = "sk_live_abc123";
+// ❌ Bad: Hardcoded fallbacks or secrets
+const apiKey = process.env.API_KEY || "default_value";
+const secret = "sk_live_abc123";
 ```
+
+This ensures that the application configuration is strictly coupled to the environment, preventing surprise behaviors in different stages (Dev, Test, Prod).
 
 ## Performance
 

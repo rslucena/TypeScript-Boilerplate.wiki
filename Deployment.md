@@ -430,13 +430,11 @@ fly releases rollback <version>
    fly secrets set API_KEY=xxx
    ```
 
-2. **Enable rate limiting:**
-   ```typescript
-   import rateLimit from "@fastify/rate-limit";
-   server.register(rateLimit, {
-     max: 100,
-     timeWindow: '1 minute'
-   });
+2. **Configure Rate Limiting:**
+   The boilerplate uses a custom Redis-based rate limit. You must define these variables in your environment (e.g., `.env` or CI/CD secrets):
+   ```bash
+   RATE_LIMIT_MAX=100      # Maximum requests per window
+   RATE_LIMIT_WINDOW=60    # Window size in seconds
    ```
 
 3. **Update dependencies regularly:**
