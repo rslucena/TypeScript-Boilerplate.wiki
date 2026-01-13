@@ -1,4 +1,4 @@
-This document describes the functions available for executing and managing processes
+This document describes the functions available for executing and managing processes.
 
 ## Types
 - **Workspace** _Settings for all workers_
@@ -8,11 +8,11 @@ This document describes the functions available for executing and managing proce
 
 ```mermaid
 graph TD
-    User[User Terminal] -->|bun dev| TSX[tsx watch]
-    User -->|bun start| Node[node dist/...]
+    User[User Terminal] -->|bun dev| BunWatch[bun watch]
+    User -->|bun start| BunRun[bun dist/...]
     
-    TSX --> Exec[exec-process.ts]
-    Node --> Exec
+    BunWatch --> Exec[exec-process.ts]
+    BunRun --> Exec
     
     Exec -->|Load Config| Env[.env]
     Exec -->|Initialize| PM2[PM2 Manager]
@@ -28,9 +28,11 @@ graph TD
 export interface worker {
   tsx: string
   node: string
+  bun: string
   name: string
+  group: string
   activated: boolean
-  uptime: string
+  heartbeat: string
   options: Omit<pm2.StartOptions, 'name' | 'script'>
 }
 
@@ -39,7 +41,7 @@ const defaultConfigs: pm2.StartOptions = {
   max_restarts: 5,
   exec_mode: 'fork',
   autorestart: true,
-  interpreter: 'node',
+  interpreter: 'bun',
   max_memory_restart: '100M',
   ignore_watch: ['node_modules'],
 }
@@ -52,46 +54,49 @@ const defaultConfigs: pm2.StartOptions = {
 ```
 
 ### dev 
-_tsx watch --env-file=.env -- src/commands/exec-process.ts_ 
+_bun --watch src/commands/exec-process.ts_ 
 `Returns: Promise void.`
 
-The `tsx` runner will watch the project files for any changes and automatically restart the process using the environment variables defined in the `.env` file, using the `exec-process.ts` file as the entry point.
+The `bun` runner will watch the project files for any changes and automatically restart the process using the entry point `exec-process.ts`.
 
-**Parameter**
+**Parameters**
 ```command
 --workers={nameworker}
+--group={namegroup}
 ```
 
 **Detail**
 
-- **tsx**: A fast TypeScript runner and watcher.
+- **bun**: The high-performance runtime and package manager used.
 
-- **watch**: Instructs the runner to observe the project files and automatically restart whenever there is a change.
+- **watch**: Instructs the runner to observe the project files and automatically restart.
 
-- **env-file**=.env: Specifies the environment file to be used.
+- **workers**: Starts a specific worker by name (e.g., `primary-webserver`).
 
-- **workers**: Indicates which process should be started (e.g., `api`).
+- **group**: Starts all workers belonging to a group (e.g., `primary`).
 
 Example:
 ```command
- bun dev --workers=api
+ bun dev --workers=primary-webserver
+ bun dev --group=primary
 ```
 
 ### start
-_node --env-file=.env dist/commands/exec-process.js_ 
+_bun dist/commands/exec-process.js_ 
 `Returns: Promise void.`
 
-Runs the process in production mode using Node.js and the pre-built files.
+Runs the process in production mode using the Bun runtime and the pre-built files.
 
-**Parameter**
+**Parameters**
 ```command
 --workers={nameworker}
+--group={namegroup}
 ```
 
 Example:
 ```command
- bun start --workers=api
- bun start
+ bun start --group=primary
+ bun start # Falls back to --group=primary automatically if no group/worker specified
 ```
 
 > For the 'start' command to work, you must first carry out the 'build' process:
@@ -99,7 +104,4 @@ Example:
 >  bun build
 > ```
 
-If the 'workers' parameter is not defined, it will execute each definition listed in the workspace in separate processes.
-
-
-
+If neither the 'workers' nor the 'group' parameter is defined in production, it will automatically fallback to `--group=primary`.

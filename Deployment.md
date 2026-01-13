@@ -52,26 +52,25 @@ rsync -avz --exclude 'node_modules' \
 cd /opt/myapp
 cp .env.exemple .env
 nano .env  # Edit with production values
-
-# Example production .env:
-NODE_ENV=production
-DATABASE_URL=postgresql://user:pass@db:5432/prod_db
-REDIS_URL=redis://redis:6379
-PROCESS_PORT=3000
-PROCESS_CORS_ORIGIN=https://yourdomain.com
 ```
 
 #### Step 4: Deploy
 
-```bash
-# Build and start containers
-docker-compose up -d --build
+The project uses `env_file` to load your configurations automatically from `.env`, while keeping specific overrides in `docker-compose.yml` for internal Docker networking.
 
-# Run migrations
-docker exec -it $(docker ps -qf "name=app") bun db:migrate:push
+```bash
+# Build and start all services
+podman compose up -d --build
 
 # Check logs
-docker-compose logs -f
+podman compose logs -f
+```
+
+#### Step 5: Database Migrations (Production)
+
+```bash
+# Run migrations through the app container
+podman exec -it app_server bun db:migrate:push
 ```
 
 #### Step 5: Setup Reverse Proxy (Nginx)
@@ -278,7 +277,7 @@ Render auto-deploys on git push to main
 The project already includes a simplified multi-stage production-optimized **Dockerfile** at the root:
 
 ```dockerfile
-FROM oven/bun:latest AS base
+FROM docker.io/oven/bun:latest AS base
 WORKDIR /usr/src/app
 
 # install dependencies into temp directory
@@ -286,12 +285,12 @@ WORKDIR /usr/src/app
 FROM base AS install
 RUN mkdir -p /temp/dev
 COPY package.json bun.lock /temp/dev/
-RUN cd /temp/dev && bun install --frozen-lockfile
+RUN cd /temp/dev && bun install --ignore-scripts
 
 # install with --production (exclude devDependencies)
 RUN mkdir -p /temp/prod
 COPY package.json bun.lock /temp/prod/
-RUN cd /temp/prod && bun install --frozen-lockfile --production
+RUN cd /temp/prod && bun install --production --ignore-scripts
 
 # copy node_modules from temp directory
 # then copy all (non-ignored) project files into the image
@@ -300,16 +299,16 @@ COPY --from=install /temp/dev/node_modules node_modules
 COPY . .
 
 # [optional] tests & build
+RUN NODE_ENV=test bun test
 ENV NODE_ENV=production
-RUN bun test
 RUN bun run build
 
 # copy production dependencies and source code into final image
 FROM base AS release
-COPY --from=install /temp/prod/node_modules node_modules
-COPY --from=prerelease /usr/src/app/dist/ dist
-COPY --from=prerelease /usr/src/app/package.json .
-COPY --from=prerelease /usr/src/app/src/commands/exec-process.ts . 
+COPY --from=install --chown=bun:bun /temp/prod/node_modules node_modules
+COPY --from=prerelease --chown=bun:bun /usr/src/app/dist/ dist
+COPY --from=prerelease --chown=bun:bun /usr/src/app/package.json .
+COPY --from=prerelease --chown=bun:bun /usr/src/app/src/commands/exec-process.ts . 
 
 # run the app
 USER bun
