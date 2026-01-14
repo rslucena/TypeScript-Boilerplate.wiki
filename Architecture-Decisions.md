@@ -24,9 +24,10 @@ This document records the architectural decisions made for the project, providin
     - ✅ **Pros**: Highest performance in Node ecosystem, schema-based validation fits perfectly with Zod, great plugin ecosystem.
     - ⚠️ **Cons**: Learning curve for hooks/plugins if coming from Express.
 
-## ADR-004: Validation Library
+## ADR-005: Granular Error Handling
 - **Status**: Accepted
-- **Decision**: Use **Zod**.
-- **Context**: Need runtime validation that infers static TypeScript types.
+- **Decision**: Implement specific HTTP status codes (e.g., **409 Conflict**) instead of generic ones for resource state conflicts.
+- **Context**: Relying on generic errors like 422 for everything makes it harder for API clients to handle specific business logic exceptions properly.
 - **Consequences**:
-    - ✅ **Pros**: Shared types for frontend/backend, declarative API, integrated with Drizzle-Zod.
+    - ✅ **Pros**: Better client-side error handling, clearer API documentation, follows REST best practices.
+    - ⚠️ **Cons**: Slightly more verbose action logic to handle specific conflict scenarios.

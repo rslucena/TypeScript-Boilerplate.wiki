@@ -127,6 +127,7 @@ const result = await repository.select().from(user);
 if (!validRequest.success) throw request.badRequest(lang, "validation_failed"); // 400
 if (!found) throw request.notFound(lang, "user_not_found"); // 404
 if (!authorized) throw request.forbidden(lang, "access_denied"); // 403
+if (!completed) throw request.conflict(lang, "resource_conflict"); // 409
 
 // ❌ Bad: Generic errors
 throw new Error("Something went wrong"); // 500
