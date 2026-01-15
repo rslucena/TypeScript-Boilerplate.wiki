@@ -54,13 +54,18 @@ if (!email.includes("@")) throw new Error("Bad email");
 ### Cache Invalidation Pattern
 
 ```typescript
-// ✅ Good: Invalidate related caches
-await cache.json.del(tag("user", "find*"));
-await cache.json.del(tag("user", `find{id}`, { id: userId }));
+// ✅ Good: Tag-based invalidation (Efficient bulk deletion)
+await cache.invalidate(`user:${userId}`); // Invalidate specific user
+await cache.invalidate("user"); // Invalidate all user-related cache
+
+// ⚠️ Okay: Direct key deletion (For single keys)
+await cache.json.del(tag("user", "find{id}", { id: userId }).hash);
 
 // ❌ Bad: Forget to invalidate
 // User data is now stale in cache!
 ```
+
+> **Note**: The cache system uses Redis Sets to associate keys with tags. When you set a cache entry with tags, it's automatically tracked. Use `cache.invalidate(tag)` to delete all related keys efficiently.
 
 ### Cache TTL Guidelines
 

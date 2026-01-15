@@ -57,7 +57,7 @@ const defaultConfigs: pm2.StartOptions = {
 _bun --watch src/commands/exec-process.ts_ 
 `Returns: Promise void.`
 
-The `bun` runner will watch the project files for any changes and automatically restart the process using the entry point `exec-process.ts`.
+The `bun` runner will watch the project files for any changes and automatically restart the process using the entry point `exec-process.ts`. In development mode, the system efficiently manages worker processes, ensuring that file changes trigger immediate reloads and that all child processes are properly cleaned up on exit (SIGINT/SIGTERM support).
 
 **Parameters**
 ```command

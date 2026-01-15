@@ -5,15 +5,17 @@ This document presents the available actions for interacting with the cache syst
 export interface actions {
   text: functions
   json: functions
+  invalidate: (tag: string) => Promise<number>
   ping: () => Promise<string>
 }
 ```
 
 ## Methods:
 ```typescript
-set: (hash: string, vals: any, ttl?: number, key?: string) => Promise<string | null>
+set: (hash: string, vals: any, ttl?: number, tags?: string[]) => Promise<string | null>
 get: (hash: string, Force?: boolean) => Promise<any | null>
 del: (hash: string) => Promise<number>
+invalidate: (tag: string) => Promise<number>
 ```
 
 ### Pings the cache. `ping`
@@ -37,7 +39,7 @@ Parameters:
 - `hash`: The key for the cache entry.
 - `vals`: The value to be stored in the cache.
 - `ttl` (optional): Time to live for the cache entry.
-- `key` (optional): Additional key for the cache entry.
+- `tags` (optional): Array of strings to tag the cache entry for bulk invalidation.
 
 Returns: A Promise resolving to a confirmation string or null on error.
 
@@ -81,9 +83,9 @@ cache.json.get<MyType>('json_key')
 The `del` function removes data entries based on provided keys. It returns a promise resolving to the number of deleted entries.
 
 **Parameters**:
-- `hash`: The key for the cache entry (supports patterns like `user/*`).
+- `hash`: The full key for the cache entry.
 
-**Returns**: A `Promise<number>` resolving to the number of deleted entries.
+**Returns**: A `Promise<number>` resolving to 1 if deleted, 0 otherwise.
 
 ```typescript
 import cache from '@infrastructure/cache/actions';
@@ -97,4 +99,21 @@ cache.text.del('key')
 cache.json.del('json_key')
   .then((result) => console.log('Delete result:', result))
   .catch((error) => console.error('Error:', error));
+
+### Invalidates cache by tag. `invalidate`
+The `invalidate` function allows deleting all keys associated with a specific tag. This is the preferred way to clear related cache entries (e.g., clearing all cache for a specific user or all users).
+
+**Parameters**:
+- `tag`: The tag identifying the group of keys (e.g., `user` or `user:123`).
+
+**Returns**: A `Promise<number>` resolving to the number of entries deleted.
+
+```typescript
+import cache from '@infrastructure/cache/actions';
+
+// Invalidate all cache for users
+cache.invalidate('user')
+  .then((count) => console.log(`Deleted ${count} entries`))
+  .catch((error) => console.error('Error:', error));
+```
 ```
